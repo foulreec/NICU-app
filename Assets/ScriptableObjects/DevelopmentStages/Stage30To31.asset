@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe498fb149b4737964aaeddb562baa8, type: 3}
+  m_Name: Stage30To31
+  m_EditorClassIdentifier: Assembly-CSharp::JourneyHome.Data.DevelopmentStage
+  minimumWeeks: 30
+  maximumWeeks: 31
+  displayName: "30–31 weeks"
+  encouragement: You do not have to do everything today. A quiet moment together can be enough.
+  dailyTip: Ask your baby's nurse what kind of interaction feels right for your baby today.
+  activityTitle: A moment together
+  activityDescription: If your care team agrees, spend a quiet moment beside your baby. You can simply be there; there is no task to complete.
+  careTeamGuidance: Activities are optional. Follow your baby's nurse and care team's guidance, and pause when they advise. This app supports you alongside their care.
+  isPlaceholder: 1
+  sourceNote: "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 30–31 weeks, DOC NI00085 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby."
+  senses:
+  - category: 0
+    description: "With your nurse's approval, offer a hand hug, skin-to-skin care, or holding in a blanket. The handout favors skin-to-skin over blanket holding at this stage; ask what is right for your baby."
+  - category: 1
+    description: "Softly read, sing, or speak at the level of a whisper or quiet conversation. Ask the care team how long and how often your baby is ready to listen."
+  - category: 2
+    description: "Ask your nurse about a scent cloth or approved skin-to-skin care to offer your familiar scent."
+  - category: 3
+    description: "Protect your baby's eyes from direct or bright light. Ask your nurse about keeping the isolette covered."
+  - category: 4
+    description: "Ask your nurse about brief stretching and free movement before diaper changes. Your nurse can help your baby experience different supported positions."

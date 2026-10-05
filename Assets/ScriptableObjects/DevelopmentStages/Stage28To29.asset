@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe498fb149b4737964aaeddb562baa8, type: 3}
+  m_Name: Stage28To29
+  m_EditorClassIdentifier: Assembly-CSharp::JourneyHome.Data.DevelopmentStage
+  minimumWeeks: 28
+  maximumWeeks: 29
+  displayName: "28–29 weeks"
+  encouragement: You do not have to do everything today. A quiet moment together can be enough.
+  dailyTip: Ask your baby's nurse what kind of interaction feels right for your baby today.
+  activityTitle: A moment together
+  activityDescription: If your care team agrees, spend a quiet moment beside your baby. You can simply be there; there is no task to complete.
+  careTeamGuidance: Activities are optional. Follow your baby's nurse and care team's guidance, and pause when they advise. This app supports you alongside their care.
+  isPlaceholder: 1
+  sourceNote: "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 28–29 weeks, DOC NI00084 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby."
+  senses:
+  - category: 0
+    description: "With your nurse's approval, offer a hand hug or skin-to-skin care. Ask whether holding in a blanket is appropriate and have the nurse guide you."
+  - category: 1
+    description: "Softly read, sing, or speak to your baby, at the level of a whisper or quiet conversation. Ask the care team about timing and stop if your baby needs a pause."
+  - category: 2
+    description: "Ask your nurse how to use a scent cloth to provide your familiar scent."
+  - category: 3
+    description: "Protect your baby's eyes from direct or bright light. Ask your nurse about keeping the isolette covered."
+  - category: 4
+    description: "Your nurse can guide brief stretching and free movement before a diaper change, and help your baby experience different supported positions."

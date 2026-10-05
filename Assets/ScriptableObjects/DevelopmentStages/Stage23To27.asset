@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe498fb149b4737964aaeddb562baa8, type: 3}
+  m_Name: Stage23To27
+  m_EditorClassIdentifier: Assembly-CSharp::JourneyHome.Data.DevelopmentStage
+  minimumWeeks: 23
+  maximumWeeks: 27
+  displayName: "23\u201327 weeks"
+  encouragement: You do not have to do everything today. A quiet moment together can be enough.
+  dailyTip: Ask your baby's nurse what kind of interaction feels right for your baby today.
+  activityTitle: A moment together
+  activityDescription: If your care team agrees, spend a quiet moment beside your baby. You can simply be there; there is no task to complete.
+  careTeamGuidance: Activities are optional. Follow your baby's nurse and care team's guidance, and pause when they advise. This app supports you alongside their care.
+  isPlaceholder: 1
+  sourceNote: "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 23–27 weeks, DOC NI00083 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby."
+  senses:
+  - category: 0
+    description: "Ask your nurse whether skin-to-skin (kangaroo care) or a hand hug is right for your baby today. Have the nurse show you a gentle, steady touch that provides containment."
+  - category: 1
+    description: "Keep conversations near the bedside and during care quiet, almost a whisper. Follow your nurse's guidance about how much sound your baby can tolerate."
+  - category: 2
+    description: "Ask your nurse how to use a scent cloth to offer your familiar scent."
+  - category: 3
+    description: "Protect your baby from direct or bright light. Ask your nurse how the isolette cover should be used; let the care team arrange any eye protection."
+  - category: 4
+    description: "Ask your nurse about brief stretching and free movement during care. Your nurse can help your baby experience different supported positions."

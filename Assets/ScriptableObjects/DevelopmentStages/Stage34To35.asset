@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe498fb149b4737964aaeddb562baa8, type: 3}
+  m_Name: Stage34To35
+  m_EditorClassIdentifier: Assembly-CSharp::JourneyHome.Data.DevelopmentStage
+  minimumWeeks: 34
+  maximumWeeks: 35
+  displayName: "34–35 weeks"
+  encouragement: You do not have to do everything today. A quiet moment together can be enough.
+  dailyTip: Ask your baby's nurse what kind of interaction feels right for your baby today.
+  activityTitle: A moment together
+  activityDescription: If your care team agrees, spend a quiet moment beside your baby. You can simply be there; there is no task to complete.
+  careTeamGuidance: Activities are optional. Follow your baby's nurse and care team's guidance, and pause when they advise. This app supports you alongside their care.
+  isPlaceholder: 1
+  sourceNote: "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 34–35 weeks, DOC NI00087 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby."
+  senses:
+  - category: 0
+    description: "With your care team's approval, offer a hand hug, skin-to-skin care, or holding in a blanket. Massage should be shown by your baby's physical or occupational therapist and used only as tolerated."
+  - category: 1
+    description: "Softly read, sing, or speak. Ask your care team about soft music or a recorded voice and how to spread listening opportunities through the day."
+  - category: 2
+    description: "Ask your nurse about a scent cloth or approved skin-to-skin care to offer your familiar scent."
+  - category: 3
+    description: "Ask your nurse about daytime light and dim light or darkness at night. Avoid direct or bright light in your baby's eyes. If your care team agrees, offer your face for your baby to look at or follow."
+  - category: 4
+    description: "Ask your nurse about brief stretching and free movement during care, tummy time before feeds, different supported positions, and gentle rocking while holding. Let the care team guide these activities."
