@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using JourneyHome.Data;
 using JourneyHome.Managers;
 using JourneyHome.UI;
@@ -125,7 +126,7 @@ namespace JourneyHome.Editor
             }
             Require(navigation.CurrentScreen == AppScreen.Dashboard, "Completed learning route returns to Dashboard.");
             ButtonNamed(dashboard.transform, "Enter Journey Home game").onClick.Invoke();
-            var reflection = journey.GetComponentInChildren<TMP_InputField>();
+            var reflection = journey.GetComponentsInChildren<TMP_InputField>(true).Single(input => input.name == "Reflection");
             reflection.text = "A small moment worth remembering.";
             ButtonNamed(journey.transform, "Save my reflection").onClick.Invoke();
             journey.SelectWorld(3);
@@ -169,7 +170,7 @@ namespace JourneyHome.Editor
                     foreach (var button in view.GetComponentsInChildren<Button>())
                     {
                         var rect = ((RectTransform)button.transform).rect;
-                        Require(rect.width >= 44 && rect.height >= 44, "Usable tap target: " + button.name + " at " + size);
+                        Require(rect.width >= 44 && rect.height >= 44, "Usable tap target: " + button.name + " at " + size + " dimensions " + rect.size);
                     }
                     foreach (var text in view.GetComponentsInChildren<TMP_Text>())
                     {

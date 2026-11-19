@@ -102,7 +102,60 @@ videos/PDFs in suitable object storage and extend content records with their res
 references; do not put binary media inside Firestore documents. The draft exporter
 includes only information currently available in this repository.
 
+## Forest board and database movement cards
+
+The game now includes a 30-space serpentine forest board, golden bridges forward,
+lilac winding trails backward, a 1–3 die, Flow Lines, and a small educational
+crossword. A puzzle break is offered between turns; solving either puzzle or
+choosing **Return to the path** allows the next turn. There are no timers or lost
+learning stars. The final clearing celebrates playing, not discharge readiness.
+The original six learning worlds and keepsakes remain available below the board.
+
+The selected baby in **My baby's journey** supplies the board's age and independent
+feeding/breathing context. Matching `nicuContent` is read from the current session:
+published Firebase content online, clearly labeled bundled drafts in local demo
+mode. The dashboard week is a fallback for the stage tip when no baby is selected.
+Neither age nor a support-state change automatically moves the piece, and support
+states have no hardcoded better/worse ordering.
+
+To offer a reviewed movement card, add these optional fields to a sourced
+`nicuContent/{contentId}` document using the Firebase console:
+
+| Field | Firestore type | Meaning |
+| --- | --- | --- |
+| `journeySteps` | number (integer) | From `-5` to `5`; omitted or `0` means ordinary educational content |
+| `journeyNote` | string | Required for nonzero movement; explain the game event in neutral language |
+
+Use the existing `minimumWeeks`, `maximumWeeks`, `breathingStates`, and
+`feedingStates` fields to configure eligibility. All conditions must match the
+selected baby. Unknown ages only match unbounded age filters. `published` must be
+the boolean `true`, `version` a positive integer, and the document must have an ID.
+Drafts and invalid movement settings cannot move the board. Client writes remain
+denied by the existing Firestore rules; no new collection or rules deployment is
+needed for these optional fields.
+
+The player sees the card title, explanation, and signed number of spaces before
+choosing **Follow this journey card**. Applying a card requires an idle board and
+a fresh match against the current selected baby; it moves directly, without
+chaining into a bridge or trail. Each content ID/version can be used once per walk
+(up to 64 cards), including after restarting the app. A new walk clears used cards.
+No movement cards are bundled or published automatically: content owners must
+choose and review mappings rather than infer clinical regression from a label.
+
+The board is one shared, device-local game save, independent of baby records and
+Firebase accounts. Position, turns, selected puzzle, pending break, and used public
+content IDs persist alongside the existing stars and reflection. Switching babies
+changes the learning context, not the saved board. Puzzle entries restart when the
+app exits; the pending break can always be skipped. Clinical records and tokens
+are not copied into the game save.
+
 ## Validation
+
+Run `JourneyHome.Editor.JourneyBoardValidation.ValidateExistingScene` in Unity batch
+mode against a disposable copy to check bridges, backward trails, bounds,
+publication/eligibility, duplicate-card prevention, save compatibility, all eight
+Flow Lines variants, crossword intersections, existing learning-world behavior,
+and phone layouts. Success marker: `JOURNEY_BOARD_VALIDATION_PASSED`.
 
 `npm test` runs eight access-rule and REST scenarios against a local Firestore emulator and
 a `demo-` project ID. It needs Node 22+ and Java 21+. Tests cover account isolation,

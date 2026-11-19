@@ -98,7 +98,8 @@ namespace JourneyHome.Data
                     sourceNote = ReadString(fields, "sourceNote"), minimumWeeks = ReadInt(fields, "minimumWeeks"),
                     maximumWeeks = ReadInt(fields, "maximumWeeks"), version = ReadInt(fields, "version"),
                     breathingStates = ReadArray(fields, "breathingStates"), feedingStates = ReadArray(fields, "feedingStates"),
-                    published = fields["published"]?["booleanValue"]?.Value<bool>() == true
+                    published = fields["published"]?["booleanValue"]?.Value<bool>() == true,
+                    journeySteps = ReadInt(fields, "journeySteps"), journeyNote = ReadString(fields, "journeyNote")
                 });
             }
             return items;

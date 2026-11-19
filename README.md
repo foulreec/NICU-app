@@ -6,6 +6,12 @@ It works locally with fictional records and has a configurable Firebase connecti
 See [database setup and limitations](Firebase/README.md). Existing game stars and
 the dashboard's original developmental-week selection remain separate.
 
+The game also has a 30-space forest board with bridges forward, winding trails
+backward, a 1–3 die, and optional Flow Lines and educational crossword breaks.
+Open **Enter Journey Home game** to play; no scene rebuild is needed. The six
+learning worlds remain below the board. Matching age/status content can offer
+reviewed movement cards; see the forest-board section in [the database guide](Firebase/README.md).
+
 A small portrait UI foundation for a parent-facing NICU app, built with Unity
 6000.6.4f1, Unity UI, TextMeshPro, and the installed Input System. The database
 integration explicitly references the already installed Newtonsoft JSON package.

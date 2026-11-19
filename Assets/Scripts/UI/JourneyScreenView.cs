@@ -76,6 +76,7 @@ namespace JourneyHome.UI
         private void OnEnable()
         {
             if (session == null) return;
+            JourneyBoardPanel.Attach(this, session);
             session.Changed += Render;
             reflection.SetTextWithoutNotify(session.Progress.reflection);
             reflectionStatus.text = "Optional. Your note stays on this device.";

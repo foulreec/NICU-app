@@ -76,6 +76,9 @@ namespace JourneyHome.Data
         public string[] feedingStates = Array.Empty<string>();
         public int version = 1;
         public bool published;
+        // Optional, reviewed game card. Zero keeps ordinary learning content unchanged.
+        public int journeySteps;
+        public string journeyNote;
 
         public bool Matches(InfantRecord infant)
         {

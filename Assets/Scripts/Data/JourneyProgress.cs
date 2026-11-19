@@ -13,6 +13,11 @@ namespace JourneyHome.Data
         public int currentWorld;
         public string weather = "A quiet start";
         public string reflection = "";
+        public int boardPosition;
+        public int boardTurns;
+        public bool boardInterlude;
+        public int boardPuzzle;
+        public string[] boardCards = Array.Empty<string>();
 
         public bool HasWeek => developmentalWeek >= 23 && developmentalWeek <= 52;
         public bool IsComplete(int world) => world >= 0 && world < JourneyWorld.All.Length &&
@@ -53,6 +58,11 @@ namespace JourneyHome.Data
                     result.weather = "A quiet start";
                 result.reflection = (result.reflection ?? "");
                 if (result.reflection.Length > 600) result.reflection = result.reflection.Substring(0, 600);
+                result.boardPosition = Mathf.Clamp(result.boardPosition, 0, JourneyBoardRules.LastSpace);
+                result.boardTurns = Mathf.Clamp(result.boardTurns, 0, 1000000);
+                result.boardPuzzle = Mathf.Clamp(result.boardPuzzle, 0, 1);
+                result.boardCards = result.boardCards ?? Array.Empty<string>();
+                if (result.boardCards.Length > 64) result.boardCards = Array.Empty<string>();
                 return result;
             }
             catch (ArgumentException) { return new JourneyProgress(); }

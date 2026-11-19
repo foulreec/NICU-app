@@ -88,9 +88,8 @@ namespace JourneyHome.UI
             var stage = session.PersonalizedStage;
             summary.text = stage == null ? "A little support, at your own pace." :
                 "Your baby: " + session.Progress.developmentalWeek + " weeks\nSuggested learning: " + stage.DisplayName;
-            journeySummary.text = session.Progress.Stars == 0 ?
-                "Your Journey Lantern is ready. Begin at Welcome Harbor." :
-                session.Progress.Stars + " of 6 learning stars collected. Your lantern is waiting for you.";
+            journeySummary.text = "Forest path: " + (session.Progress.boardPosition + 1) +
+                " / 30 · " + session.Progress.Stars + " of 6 learning stars\nBridges, winding trails, and a quiet puzzle clearing await.";
         }
     }
 }

@@ -16,6 +16,9 @@ for (const item of items) {
   if (!item.title || !item.body || !item.sourceNote || item.published !== false || !Number.isInteger(item.version) ||
     !Array.isArray(item.breathingStates) || !Array.isArray(item.feedingStates))
     throw new Error('Every item must be a sourced, unpublished content draft.');
+  if (item.journeySteps !== undefined && (!Number.isInteger(item.journeySteps) || Math.abs(item.journeySteps) > 5 ||
+    (item.journeySteps !== 0 && (typeof item.journeyNote !== 'string' || !item.journeyNote.trim()))))
+    throw new Error('Journey cards need an integer movement from -5 to 5 and a written explanation for nonzero movement.');
 }
 if (!process.argv.includes('--write')) {
   console.log(`Validated ${items.length} drafts. No writes performed. Set GOOGLE_CLOUD_PROJECT and pass --write to import.`);
