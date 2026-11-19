@@ -7,15 +7,17 @@ namespace JourneyHome.UI
     // Shared by the saved UI, scene builders, and controls created during play.
     public static class ForestTheme
     {
-        public static readonly Color Background = new Color32(14, 33, 27, 255);
-        public static readonly Color Surface = new Color32(26, 52, 43, 255);
-        public static readonly Color Field = new Color32(18, 41, 31, 255);
-        public static readonly Color Button = new Color32(49, 93, 70, 255);
-        public static readonly Color Selected = new Color32(66, 109, 83, 255);
-        public static readonly Color Text = new Color32(231, 235, 221, 255);
-        public static readonly Color Muted = new Color32(181, 201, 182, 255);
-        public static readonly Color Accent = new Color32(197, 221, 180, 255);
-        public static readonly Color Gold = new Color32(213, 184, 122, 255);
+        public static readonly Color Background = new Color32(247, 246, 240, 255);
+        public static readonly Color Surface = new Color32(255, 255, 252, 255);
+        public static readonly Color Field = new Color32(237, 243, 238, 255);
+        public static readonly Color Button = new Color32(221, 235, 228, 255);
+        public static readonly Color Selected = new Color32(196, 220, 211, 255);
+        public static readonly Color Text = new Color32(39, 62, 59, 255);
+        public static readonly Color Muted = new Color32(75, 96, 89, 255);
+        public static readonly Color Accent = new Color32(42, 102, 94, 255);
+        public static readonly Color Gold = new Color32(126, 91, 39, 255);
+        public static readonly Color Primary = new Color32(46, 109, 101, 255);
+        public static readonly Color OnPrimary = new Color32(255, 255, 250, 255);
 
         public static ColorBlock ButtonColors
         {
@@ -25,7 +27,7 @@ namespace JourneyHome.UI
                 colors.highlightedColor = new Color(0.88f, 0.96f, 0.88f);
                 colors.selectedColor = new Color(0.90f, 1f, 0.90f);
                 colors.pressedColor = new Color(0.70f, 0.85f, 0.75f);
-                colors.disabledColor = new Color(0.58f, 0.70f, 0.62f, 0.85f);
+                colors.disabledColor = new Color(0.82f, 0.86f, 0.83f, 1);
                 colors.fadeDuration = 0.18f;
                 return colors;
             }
@@ -65,10 +67,19 @@ namespace JourneyHome.UI
                 else if (image.GetComponent<Button>() != null) image.color = Button;
             }
             foreach (var text in root.GetComponentsInChildren<TMP_Text>(true))
+            {
                 text.color = TextColor(text.name);
+                text.lineSpacing = 4;
+            }
             foreach (var button in root.GetComponentsInChildren<Button>(true))
                 button.colors = ButtonColors;
             foreach (var input in root.GetComponentsInChildren<TMP_InputField>(true)) StyleInput(input);
+        }
+
+        public static void MakePrimary(Button button)
+        {
+            button.GetComponent<Image>().color = Primary;
+            button.GetComponentInChildren<TMP_Text>().color = OnPrimary;
         }
     }
 }

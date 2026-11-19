@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using JourneyHome.Managers;
 using JourneyHome.UI;
 using TMPro;
@@ -63,7 +64,9 @@ namespace JourneyHome.Editor
                 world = session.Progress.currentWorld;
                 navigation.Show(AppScreen.Dashboard);
                 var dashboard = navigation.GetComponentInChildren<DashboardScreenView>();
-                var week = dashboard.GetComponentInChildren<TMP_InputField>();
+                var preferences = dashboard.transform.Find("Viewport/Content/Learning preferences");
+                if (preferences != null) preferences.GetComponent<Button>().onClick.Invoke();
+                var week = dashboard.GetComponentsInChildren<TMP_InputField>(true).First(input => input.name == "Developmental Week");
                 var button = FindSave(dashboard);
                 foreach (string invalid in new[] { "", "22", "53", "abc" })
                 {

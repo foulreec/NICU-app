@@ -28,6 +28,7 @@ namespace JourneyHome.Managers
         [SerializeField] private Button dashboardButton;
 
         public AppScreen CurrentScreen { get; private set; }
+        public event Action<AppScreen> Navigated;
 
         public void Configure(ScreenBinding[] bindings, Button learnMore)
         {
@@ -92,6 +93,7 @@ namespace JourneyHome.Managers
                     image.color = selected ? ForestTheme.Selected : ForestTheme.Surface;
                 if (binding.label != null) binding.label.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
             }
+            Navigated?.Invoke(destination);
         }
     }
 }

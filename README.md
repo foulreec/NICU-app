@@ -1,6 +1,6 @@
 # Journey Home — Unity foundation
 
-The app now includes **My baby's journey** on Dashboard: multiple baby profiles,
+The app now includes **View baby updates** on Overview: multiple baby profiles,
 independent feeding and breathing histories, and matching NICU learning content.
 It works locally with fictional records and has a configurable Firebase connection.
 See [database setup and limitations](Firebase/README.md). Existing game stars and
@@ -8,43 +8,62 @@ the dashboard's original developmental-week selection remain separate.
 
 The game also has a 30-space forest board with bridges forward, winding trails
 backward, a 1–3 die, and optional Flow Lines and educational crossword breaks.
-Open **Enter Journey Home game** to play; no scene rebuild is needed. The six
-learning worlds remain below the board. Matching age/status content can offer
+Open **Play** to play; no scene rebuild is needed. The six
+learning worlds are in **Play > Learning**. Matching age/status content can offer
 reviewed movement cards; see the forest-board section in [the database guide](Firebase/README.md).
 
 A small portrait UI foundation for a parent-facing NICU app, built with Unity
 6000.6.4f1, Unity UI, TextMeshPro, and the installed Input System. The database
 integration explicitly references the already installed Newtonsoft JSON package.
 
-The app uses a dark forest palette: deep pine backgrounds, shaded green cards,
-moss-green controls, soft sage headings, and warm ivory text. The shared colors
+The app uses a calm light palette: warm ivory backgrounds, soft white cards,
+muted sage controls, teal accents, and dark readable text. The shared colors
 live in `Assets/Scripts/UI/ForestTheme.cs` and also cover input fields, selected
 tabs/stages, the journey map, and the welcome video's controls. Use
-**Journey Home > Apply Forest Theme** to update saved UI colors after editing
+**Journey Home > Appearance > Apply Calm Theme to Saved Scene** to update saved UI colors after editing
 the palette. Scene builders also use the same palette.
+
+The saved scene upgrades its layout automatically in Play mode:
+
+- **Overview** shows the selected baby's recorded week, breathing and feeding
+  observations, and clear **Learn** / **Play** entry points. **Learning preferences**
+  holds the original device-local stage-week setting.
+- **View baby updates** separates **Updates**, **History**, **Details**, and
+  **Account**. Add/switch babies and edit profiles in Details; sign in through Account.
+- **Learn** groups matching database topics into expandable cards and retains the
+  developmental-stage information and stage browser.
+- **Play** has **Path**, **Puzzles**, **Learning**, and **Journal** sections. Board
+  turns open Puzzles; returning to the path never removes learning stars.
+- The persistent **Overview / Learn / Play** navigation replaces the former five
+  education tabs and repeated dashboard-back buttons. Placeholder destinations stay
+  in the scene for future work but are not presented as finished sections.
+
+No scene rebuild or data migration is needed. The upgrade retains scene references,
+existing game progress, reflections, Firebase access rules, and baby observations.
+`JourneyHome.Editor.ModernLayoutValidation.ValidateExistingScene` checks navigation,
+observation/overview updates, the existing six-world flow and puzzles, and visible
+touch targets/text at 320, 390, and 430 pixel phone widths in a disposable copy.
 
 ## Try it
 
 1. Open `Assets/Scenes/JourneyHome.unity` in Unity.
 2. Set the Game view to a portrait aspect ratio (for example, 390 × 844).
-3. Press Play. The app opens on **Dashboard**. Enter your baby's current
+3. Press Play. The app opens on **Overview**. Open **Learning preferences** to enter your baby's current
    developmental week (23–52) and save it, or explore without entering a week.
    This is the week used by the care team, not the number of weeks in the NICU.
    Saving selects the matching existing age range; 41–52 uses the 36–40+ asset.
-   A successful **Save my baby's week** plays the supplied nine-second Welcome
+   A successful **Save week and open Play** plays the supplied nine-second Welcome
    Harbor video, then opens the game. **Skip video** opens the game immediately.
    Entering a new week and choosing either app route plays the welcome before
    opening that destination. An unchanged saved week does not replay the video
    when switching modes. Invalid input never starts playback.
-4. Choose **Open educational app** to reach the existing Home, Development,
-   Connect, Learn, and Calm tabs. Home displays the personalized stage,
+4. Choose **Learn** to reach matching topics and stage information. Learn displays the personalized stage,
    encouragement, tip, and optional activity. Scroll if needed.
-5. Open **Development** and select any of the six age ranges. Scroll through
+5. Choose **Learn about this stage** and select any of the six age ranges. Scroll through
    Touch, Hearing, Smell, Seeing, and Movement & Body Awareness.
-6. Return to **Home**: its stage now matches your selection. **Learn about this
-   stage** reopens Development with that selection. Connect, Learn, and Calm
-   remain placeholders. Browsing stages does not change your saved baby week.
-7. Use **Back to dashboard**, then **Enter Journey Home game**. Choose a sky
+6. Use **Back to learning**: its stage now matches your selection. **Learn about this
+   stage** reopens Development with that selection. Browsing stages does not change your saved baby week.
+7. Open **Play > Learning**. Choose a sky
    for how today feels, explore the personalized stage mission, and answer the
    current world's short learning prompt. A helpful answer earns one star and
    unlocks the next world. Each new star plays the supplied Journey Lantern
@@ -56,10 +75,10 @@ the palette. Scene builders also use the same palette.
    Sleep & Grow Galaxy, and Home Bridge. Your little traveler and lantern move
    along the map. Keepsake badges record learning. Optional reflections support
    up to 600 characters and save when leaving the game, pausing, or choosing Save.
-9. Return to Dashboard and choose **My baby's journey**. Add a fictional baby,
+9. Return to **Overview** and choose **View baby updates**. Add a fictional baby,
    record independent feeding and breathing updates, and explore matching draft
-   content. Add another baby to try switching profiles. Firebase account controls
-   appear after following the [database setup](Firebase/README.md).
+   content. Add another baby in **Details** to try switching profiles. Firebase account controls
+   are in **Account** after following the [database setup](Firebase/README.md).
 
 The app uses one scene and switches panel visibility. It starts on Dashboard
 each time. The saved week, learning stars, selected world, emotional weather,

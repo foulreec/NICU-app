@@ -80,13 +80,15 @@ namespace JourneyHome.Editor
                 Require(session.Content.All(item => !item.published), "Bundled examples remain drafts.");
 
                 navigation.Show(AppScreen.Dashboard);
-                ButtonNamed(navigation.transform, "My baby's journey").onClick.Invoke();
+                ButtonNamed(navigation.transform, "View baby updates").onClick.Invoke();
+                panel.ShowTab(2);
                 Require(panel.gameObject.activeSelf, "Dashboard opens the new panel.");
                 var newName = InputNamed(panel, "New Baby Nickname");
                 var newWeek = InputNamed(panel, "New Baby Week");
                 newName.SetTextWithoutNotify("Demo C"); newWeek.SetTextWithoutNotify("29");
                 ButtonNamed(panel.transform, "Add baby").onClick.Invoke();
                 Require(session.Database.infants.Count == 3 && session.Database.Selected.profile.nickname == "Demo C", "Profile form saves a third baby.");
+                panel.ShowTab(0);
                 var breathing = panel.GetComponentsInChildren<VerticalLayoutGroup>().Single(group => group.name == "Breathing");
                 ButtonNamed(breathing.transform, "Choose status: Not entered / unsure").onClick.Invoke();
                 ButtonNamed(breathing.transform, "CPAP support").onClick.Invoke();
@@ -96,7 +98,7 @@ namespace JourneyHome.Editor
                 Require(session.Database.Selected.updates[0].source == "parent_reported", "UI updates cannot claim clinician verification.");
                 Require(navigation.GetComponent<JourneySession>().Progress.Stars == 6, "Care updates do not alter game learning stars.");
                 CheckLayout(panel, navigation);
-                ButtonNamed(panel.transform, "Back to dashboard").onClick.Invoke();
+                ButtonNamed(panel.transform, "Back to overview").onClick.Invoke();
                 Require(!panel.gameObject.activeSelf && navigation.CurrentScreen == AppScreen.Dashboard, "Closing preserves existing navigation.");
 
                 // A damaged save must remain untouched; subsequent writes are blocked.

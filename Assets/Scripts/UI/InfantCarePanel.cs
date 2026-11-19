@@ -17,6 +17,9 @@ namespace JourneyHome.UI
         private TMP_FontAsset font;
         private Sprite buttonSprite;
         private ScrollRect scroll;
+        private int activeTab;
+        public int ActiveTab => activeTab;
+        public void ShowTab(int tab) { activeTab = Mathf.Clamp(tab, 0, 3); Render(); scroll.verticalNormalizedPosition = 1; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
@@ -30,7 +33,7 @@ namespace JourneyHome.UI
             foreach (var root in scene.GetRootGameObjects())
             {
                 var navigation = root.GetComponentInChildren<AppNavigation>(true);
-                if (navigation != null) Attach(navigation);
+                if (navigation != null) ModernAppLayout.Attach(navigation, Attach(navigation));
             }
         }
 
@@ -45,6 +48,7 @@ namespace JourneyHome.UI
             var rect = Rect("My Baby Panel", navigation.transform.Find("Safe Area"));
             rect.gameObject.SetActive(false);
             Stretch(rect);
+            rect.offsetMin = new Vector2(0, 76);
             rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             rect.gameObject.AddComponent<Image>().color = ForestTheme.Background;
             var view = rect.gameObject.AddComponent<InfantCarePanel>();
@@ -54,8 +58,7 @@ namespace JourneyHome.UI
             view.BuildShell(rect);
             var open = view.Button(dashboard, "My baby's journey", () =>
             {
-                rect.SetAsLastSibling(); rect.gameObject.SetActive(true);
-                view.Render(); view.scroll.verticalNormalizedPosition = 1;
+                view.Open();
             });
             open.name = "Open My Baby";
             // Place the profile entry before the existing education and game sections.
@@ -64,13 +67,20 @@ namespace JourneyHome.UI
             return view;
         }
 
+        public void Open()
+        {
+            transform.SetAsLastSibling(); gameObject.SetActive(true);
+            Render(); scroll.verticalNormalizedPosition = 1;
+        }
+        public void Close() => gameObject.SetActive(false);
+
         private void BuildShell(RectTransform root)
         {
             var layout = root.gameObject.AddComponent<VerticalLayoutGroup>();
             layout.spacing = 10; layout.padding = new RectOffset(0, 0, 0, 8);
             layout.childControlHeight = layout.childControlWidth = true;
             layout.childForceExpandWidth = true; layout.childForceExpandHeight = false;
-            Button(root, "Back to dashboard", () => root.gameObject.SetActive(false));
+            var back = Button(root, "Back to overview", Close); back.name = "Back to dashboard";
             var scrollRect = Rect("Care Scroll", root);
             var size = scrollRect.gameObject.AddComponent<LayoutElement>(); size.flexibleHeight = 1; size.minHeight = 0;
             scroll = scrollRect.gameObject.AddComponent<ScrollRect>();
@@ -95,10 +105,34 @@ namespace JourneyHome.UI
             // Detach immediately so layout never includes the old, deferred-destroyed controls.
             foreach (Transform child in content.Cast<Transform>().ToArray())
             { child.gameObject.SetActive(false); child.SetParent(null, false); Destroy(child.gameObject); }
-            Text(content, "My baby's journey", 28, true);
-            Text(content, session.IsCloud ? "Your family's space" : "Local demo • fictional data only", 15, true);
+            Text(content, "Your baby", 28, true);
+            var selected = session.Database.Selected;
+            Text(content, selected == null ? "Keep your family's updates in one place." : selected.profile.nickname +
+                (selected.profile.developmentalWeek == 0 ? " · Week not entered" : " · " + selected.profile.developmentalWeek + " weeks"), 17, true);
             var status = Text(content, session.Message, 14); status.name = "Care Feedback";
-            CloudControls();
+            var widgets = new JourneyGameUI(font, buttonSprite);
+            var row = widgets.Row("Baby sections", content, 4);
+            string[] labels = { "Updates", "History", "Details", "Account" };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                int tab = i;
+                var button = widgets.Button(row, labels[i], () => ShowTab(tab), 48);
+                button.GetComponentInChildren<TMP_Text>().fontSize = 13;
+                button.GetComponent<Image>().color = i == activeTab ? ForestTheme.Selected : ForestTheme.Button;
+                button.interactable = !session.Busy;
+            }
+            if (activeTab == 3) { CloudControls(); return; }
+            if (activeTab == 2 || selected == null) { Details(); return; }
+            if (activeTab == 1) { History(selected); return; }
+            Text(content, "Today's observations", 20, true);
+            Text(content, "Record the support your care team described. Each update stays in your baby's history.", 14);
+            Track(selected, "breathing", CareStates.Breathing);
+            Track(selected, "feeding", CareStates.Feeding);
+            Button(content, "Switch baby or edit details", () => ShowTab(2));
+        }
+
+        private void Details()
+        {
             Text(content, "Your babies", 21, true);
             if (session.Database.infants.Count == 0) Text(content, "Add a baby to start recording updates and exploring matching information.");
             foreach (var infant in session.Database.infants)
@@ -127,8 +161,10 @@ namespace JourneyHome.UI
                 if (!TryWeek(editWeek.text, out int value)) return;
                 await session.SaveProfile(editName.text, value);
             }, session.CanWrite);
-            Track(selected, "breathing", CareStates.Breathing);
-            Track(selected, "feeding", CareStates.Feeding);
+        }
+
+        private void History(InfantRecord selected)
+        {
             Text(content, "Recent updates", 21, true);
             Text(content, "Updates are parent-reported. They can change in either direction and do not establish readiness for treatment or discharge.", 14);
             if (selected.updates.Count == 0) Text(content, "No updates recorded yet.");
@@ -137,16 +173,6 @@ namespace JourneyHome.UI
                 Text(content, update.track + ": " + CareStates.Label(update.state) + "\n" +
                     DateTimeOffset.Parse(update.effectiveAtUtc).ToLocalTime().ToString("g") + " • Parent-reported", 14);
             if (selected.updates.Count > 12) Text(content, "Showing the 12 most recent updates. Earlier updates remain stored.", 13);
-            Text(content, "Learning for today", 21, true);
-            var matching = session.Content.Where(item => (!session.IsCloud || item.published) && item.Matches(selected)).ToArray();
-            if (matching.Length == 0) Text(content, "No matching published information is available yet. Ask your care team about your baby's individual plan.");
-            foreach (var item in matching)
-            {
-                var card = Card(item.title);
-                if (!item.published) Text(card, "Draft • conversation and learning example", 13, true);
-                Text(card, item.body);
-                if (!string.IsNullOrWhiteSpace(item.sourceNote)) Text(card, item.sourceNote, 12);
-            }
         }
 
         private void CloudControls()
@@ -161,7 +187,7 @@ namespace JourneyHome.UI
             }
             if (session.Settings == null || !session.Settings.IsConfigured)
             {
-                Text(card, "Account sync will be available once Firebase is connected. You can explore with fictional records below.", 14);
+                Text(card, "You're exploring a fictional demo. Online accounts aren't available yet.", 14);
                 return;
             }
             var email = Input(card, "Account Email", "Email", "", 254);
@@ -172,7 +198,7 @@ namespace JourneyHome.UI
             { string secret = password.text; password.SetTextWithoutNotify(""); await session.SignIn(email.text, secret, false); });
             Button(card, "Create account", async () =>
             { string secret = password.text; password.SetTextWithoutNotify(""); await session.SignIn(email.text, secret, true); });
-            Text(card, "Demo records are never uploaded automatically. Cloud sessions keep sign-in tokens in memory and require signing in again after restarting.", 13);
+            Text(card, "Demo records stay separate. Sign in again when you reopen the app to view your online records.", 13);
         }
 
         private void Track(InfantRecord selected, string track, string[] choices)
@@ -236,6 +262,7 @@ namespace JourneyHome.UI
             var text = Rect("Text", parent).gameObject.AddComponent<TextMeshProUGUI>();
             text.font = font; text.fontSize = size; text.text = value; text.richText = false;
             text.color = bold ? ForestTheme.Accent : ForestTheme.Text;
+            text.lineSpacing = 4;
             text.fontStyle = bold ? FontStyles.Bold : FontStyles.Normal;
             text.textWrappingMode = TextWrappingModes.Normal; text.raycastTarget = false;
             return text;

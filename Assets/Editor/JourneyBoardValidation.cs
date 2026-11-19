@@ -39,7 +39,8 @@ namespace JourneyHome.Editor
                 navigation.Show(AppScreen.Journey);
                 var screen = navigation.GetComponentInChildren<JourneyScreenView>();
                 var session = navigation.GetComponent<JourneySession>();
-                var board = screen.GetComponentInChildren<JourneyBoardPanel>();
+                screen.GetComponent<JourneyWorkspace>()?.Show(0);
+                var board = screen.GetComponentInChildren<JourneyBoardPanel>(true);
                 Require(board != null && JourneyBoardPanel.Attach(screen, session) == board, "Runtime attachment is idempotent.");
                 Require(board.Games != null && board.Games.Flow != null, "Both puzzles are built in the saved scene.");
                 int stars = session.Progress.Stars;
@@ -60,7 +61,7 @@ namespace JourneyHome.Editor
                 PlayerPrefs.DeleteKey(SaveKey); JourneyDashboardValidation.CleanIsolatedSave(); EditorApplication.Exit(1);
             }
         }
-        private static void ValidateRules()
+        internal static void ValidateRules()
         {
             var p = new JourneyProgress { boardPosition = 1, completedWorlds = 7 };
             Require(JourneyBoardRules.Roll(p, 2) == 3 && p.boardPosition == 9, "A bridge moves forward.");
@@ -93,7 +94,7 @@ namespace JourneyHome.Editor
             Require(restored.boardPosition == 14 && restored.boardInterlude && restored.boardPuzzle == 1 &&
                 restored.boardCards.SequenceEqual(p.boardCards) && restored.Stars == 3, "Board and old learning saves round-trip together.");
         }
-        private static void ValidatePuzzles()
+        internal static void ValidatePuzzles()
         {
             for (int variant = 0; variant < 8; variant++)
             {

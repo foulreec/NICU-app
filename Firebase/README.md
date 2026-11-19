@@ -1,6 +1,6 @@
 # Journey Home database
 
-The Unity app now has a **My baby's journey** button on Dashboard. It opens profiles,
+The Unity app now has a **View baby updates** button on Overview. It opens profiles,
 separate feeding and breathing observations, their history, and matching educational
 content. The panel attaches at runtime, including after a scene rebuild.
 
@@ -16,7 +16,7 @@ Open **Journey Home > Database > View Tables**. The read-only window has tabs fo
 Scroll horizontally to see additional columns; select a row to inspect or copy values.
 
 Outside Play mode, **Local demo file** shows saved demo profiles alongside the bundled
-content drafts. To create records, press Play, open **My baby's journey** on Dashboard,
+content drafts. To create records, press Play, open **View baby updates** on Overview,
 and add a fictional baby. In Play mode, **Live app session** shows the current app data,
 including records already loaded from Firebase if signed in. It updates automatically;
 **Refresh** reloads the selected view. The viewer does not make network requests or
@@ -39,7 +39,7 @@ save changes. Cloud rows clear when the app signs out or Play mode ends.
    Its resource path must remain `Assets/Resources/FirebaseConnectionSettings.asset`.
    These identify the app; access is enforced by authentication and rules. Never
    place service-account JSON, private keys, or an Admin SDK credential in the app.
-6. Press Play, open **My baby's journey**, and choose **Create account**. Add a baby,
+6. Press Play, open **View baby updates > Account**, and choose **Create account**. Open **Details** to add a baby,
    choose a support status, and save an update. Check the documents in the console.
    Sign out and sign in with another account to verify the families stay separate.
 
@@ -109,9 +109,9 @@ lilac winding trails backward, a 1–3 die, Flow Lines, and a small educational
 crossword. A puzzle break is offered between turns; solving either puzzle or
 choosing **Return to the path** allows the next turn. There are no timers or lost
 learning stars. The final clearing celebrates playing, not discharge readiness.
-The original six learning worlds and keepsakes remain available below the board.
+The original six learning worlds and keepsakes remain available in **Play > Learning**.
 
-The selected baby in **My baby's journey** supplies the board's age and independent
+The selected baby in **View baby updates** supplies the board's age and independent
 feeding/breathing context. Matching `nicuContent` is read from the current session:
 published Firebase content online, clearly labeled bundled drafts in local demo
 mode. The dashboard week is a fallback for the stage tip when no baby is selected.

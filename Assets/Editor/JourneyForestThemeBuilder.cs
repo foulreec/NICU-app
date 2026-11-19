@@ -10,6 +10,7 @@ namespace JourneyHome.Editor
     public static class JourneyForestThemeBuilder
     {
         [MenuItem("Journey Home/Apply Forest Theme")]
+        [MenuItem("Journey Home/Appearance/Apply Calm Theme to Saved Scene")]
         public static void ApplyFromMenu()
         {
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) ApplySavedScene();
@@ -38,7 +39,7 @@ namespace JourneyHome.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, JourneyHomeFoundationBuilder.ScenePath);
             AssetDatabase.SaveAssets();
-            Debug.Log("JOURNEY_FOREST_THEME_APPLIED: dark pine background, forest panels, moss controls, sage accents, and warm text.");
+            Debug.Log("JOURNEY_CALM_THEME_APPLIED: warm ivory, muted sage, soft teal, and dark readable text.");
         }
 
         public static void ApplyAndValidate()

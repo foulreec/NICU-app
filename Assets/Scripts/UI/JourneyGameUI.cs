@@ -34,16 +34,26 @@ namespace JourneyHome.UI
             group.spacing = 10; group.padding = card ? new RectOffset(14, 14, 14, 14) : new RectOffset();
             return rect;
         }
+        public RectTransform Row(string name, Transform parent, float spacing = 8)
+        {
+            var rect = Rect(name, parent);
+            var group = rect.gameObject.AddComponent<HorizontalLayoutGroup>(); group.spacing = spacing;
+            group.childControlWidth = group.childControlHeight = true;
+            group.childForceExpandWidth = true; group.childForceExpandHeight = false;
+            return rect;
+        }
         public TMP_Text Text(Transform parent, string value, float size = 16, Color? color = null)
         {
             var text = Rect("Text", parent).gameObject.AddComponent<TextMeshProUGUI>();
             text.font = font; text.fontSize = size; text.text = value; text.richText = false;
             text.color = color ?? ForestTheme.Text; text.textWrappingMode = TextWrappingModes.Normal;
+            text.lineSpacing = 4;
             text.raycastTarget = false; return text;
         }
         public Button Button(Transform parent, string label, UnityAction action, float height = 52)
         {
             var root = Rect(label, parent); Height(root, height);
+            var sizing = root.GetComponent<LayoutElement>(); sizing.minWidth = 0; sizing.preferredWidth = 0; sizing.flexibleWidth = 1;
             var image = root.gameObject.AddComponent<Image>(); image.sprite = sprite;
             image.type = Image.Type.Sliced; image.color = ForestTheme.Button;
             var button = root.gameObject.AddComponent<Button>(); button.targetGraphic = image;

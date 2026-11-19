@@ -48,9 +48,7 @@ namespace JourneyHome.UI
 
         private void Build()
         {
-            ui.Text(transform, "BRIDGES & WINDING TRAILS", 12, ForestTheme.Gold);
-            ui.Text(transform, "Some days forward. Some days around.", 22, ForestTheme.Accent);
-            ui.Text(transform, "Carry your lantern through 30 forest stepping stones. Roll 1–3; golden bridges lift you forward and lilac trails wind back. Your learning stars always stay with you.", 15);
+            ui.Text(transform, "YOUR FOREST PATH", 12, ForestTheme.Accent);
             var mapCard = ui.Column("Forest map card", transform, true);
             position = ui.Text(mapCard, "", 17, ForestTheme.Gold);
             boardRect = JourneyGameUI.Rect("Thirty-space board", mapCard); JourneyGameUI.Height(boardRect, 390);
@@ -64,7 +62,7 @@ namespace JourneyHome.UI
                 label.rectTransform.anchoredPosition = new Vector2(-9, 17);
                 label.alignment = TextAlignmentOptions.Center;
             }
-            ui.Text(mapCard, "GOLD · bridge forward     LILAC · winding trail back\nThe final clearing celebrates playing; it does not predict going home.", 12, ForestTheme.Muted);
+            ui.Text(mapCard, "GOLD · forward     LILAC · back\nYour learning stars stay with you. This path does not predict going home.", 12, ForestTheme.Muted);
             feedback = ui.Text(transform, "Your lantern is ready. Take a step whenever you like.", 16);
             roll = ui.Button(transform, "Roll the lantern die · 1–3", Roll);
             ui.Button(transform, "Visit the quiet clearing", () => ScrollTo((RectTransform)games.transform));
@@ -137,6 +135,12 @@ namespace JourneyHome.UI
         }
         private void ScrollTo(RectTransform target)
         {
+            var workspace = GetComponentInParent<JourneyWorkspace>();
+            if (workspace != null)
+            {
+                workspace.Show(target == boardRect ? 0 : 1);
+                return;
+            }
             var scroll = GetComponentInParent<ScrollRect>();
             if (scroll == null || target == null) return;
             Canvas.ForceUpdateCanvases(); LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
@@ -159,7 +163,7 @@ namespace JourneyHome.UI
         }
         private void Render()
         {
-            if (!gameObject.activeInHierarchy || journey == null || games == null) return;
+            if (journey == null || games == null) return;
             var progress = journey.Progress;
             position.text = "LANTERN " + (progress.boardPosition + 1) + " / 30   ·   " + progress.boardTurns + " turns";
             if (!moving) board.SetPosition(progress.boardPosition);

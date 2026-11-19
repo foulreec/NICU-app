@@ -9,8 +9,8 @@ namespace JourneyHome.UI
     public sealed class JourneyMiniGames : MonoBehaviour
     {
         private static readonly Color[] Ink = {
-            new Color32(224, 177, 107, 255), new Color32(127, 200, 207, 255),
-            new Color32(198, 158, 204, 255), new Color32(181, 214, 137, 255)
+            new Color32(143, 90, 32, 255), new Color32(33, 113, 124, 255),
+            new Color32(116, 84, 123, 255), new Color32(73, 108, 52, 255)
         };
         private JourneyGameUI ui;
         private Action completed;
@@ -25,17 +25,19 @@ namespace JourneyHome.UI
         private JourneyCrossword crossword;
         private int selectedWord;
         private bool flowCelebrated, wordCelebrated;
+        private Button flowSelect, wordSelect;
         public JourneyFlowPuzzle Flow => flow;
         public JourneyCrossword Crossword => crossword;
 
         internal void Build(JourneyGameUI widgets, int variant, int selected, Action onComplete, Action<int> onChoose)
         {
             ui = widgets; completed = onComplete; choose = onChoose;
-            ui.Text(transform, "THE QUIET CLEARING", 12, ForestTheme.Gold);
-            ui.Text(transform, "A little room to breathe", 24, ForestTheme.Accent);
-            ui.Text(transform, "No clock. No score to beat. Stay awhile or return to the path whenever you like.", 14, ForestTheme.Muted);
-            ui.Button(transform, "Flow Lines", () => Select(0));
-            ui.Button(transform, "Learning crossword", () => Select(1));
+            ui.Text(transform, "A little room to breathe", 22, ForestTheme.Accent);
+            ui.Text(transform, "Take your time. A puzzle is always optional.", 14, ForestTheme.Muted);
+            var picker = ui.Row("Choose a puzzle", transform);
+            flowSelect = ui.Button(picker, "Flow Lines", () => Select(0));
+            wordSelect = ui.Button(picker, "Learning crossword", () => Select(1));
+            flowSelect.GetComponentInChildren<TMP_Text>().fontSize = wordSelect.GetComponentInChildren<TMP_Text>().fontSize = 14;
             BuildFlow(); BuildWords(); ResetForTurn(variant); Show(selected);
         }
 
@@ -47,13 +49,19 @@ namespace JourneyHome.UI
             answer.SetTextWithoutNotify(""); RenderFlow(); RenderWords();
         }
         private void Select(int game) { Show(game); choose?.Invoke(game); }
-        public void Show(int game) { flowRoot.gameObject.SetActive(game == 0); wordRoot.gameObject.SetActive(game == 1); Resize(); }
+        public void Show(int game)
+        {
+            flowRoot.gameObject.SetActive(game == 0); wordRoot.gameObject.SetActive(game == 1);
+            flowSelect.GetComponent<Image>().color = game == 0 ? ForestTheme.Selected : ForestTheme.Button;
+            wordSelect.GetComponent<Image>().color = game == 1 ? ForestTheme.Selected : ForestTheme.Button;
+            Resize();
+        }
 
         private void BuildFlow()
         {
             flowRoot = ui.Column("Flow Lines puzzle", transform);
             ui.Text(flowRoot, "Connect the matching numbers", 20, ForestTheme.Accent);
-            ui.Text(flowRoot, "Tap an endpoint, then neighboring squares. Fill the board with four paths that never cross. Tap an endpoint to start that path again.", 14);
+            ui.Text(flowRoot, "Tap a number, then neighboring squares. Connect all four pairs without crossing. Fill every square.", 14);
             flowGrid = JourneyGameUI.Rect("Flow grid", flowRoot); JourneyGameUI.Height(flowGrid, 300);
             flowGrid.gameObject.AddComponent<Image>().color = ForestTheme.Field;
             flowCells = new Image[25]; flowLabels = new TMP_Text[25];

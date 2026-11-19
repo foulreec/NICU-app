@@ -57,7 +57,8 @@ namespace JourneyHome.Editor
             var back = navigation.transform.Find("Safe Area/Back to Dashboard").GetComponent<Button>();
             var home = screens.Find("Home").GetComponent<HomeScreenView>();
             var development = screens.Find("Development").GetComponent<DevelopmentScreenView>();
-            var week = dashboard.GetComponentInChildren<TMP_InputField>();
+            var week = dashboard.GetComponentsInChildren<TMP_InputField>(true).Single(input => input.name == "Developmental Week");
+            bool modern = navigation.GetComponent<ModernAppLayout>() != null;
             Require(navigation.CurrentScreen == AppScreen.Dashboard && !session.Progress.HasWeek,
                 "A fresh user starts on Dashboard without an invented age.");
             Require(!bottomNav.gameObject.activeSelf && !back.gameObject.activeSelf, "Dashboard has no education tabs or redundant back link.");
@@ -81,7 +82,7 @@ namespace JourneyHome.Editor
             Require(welcome != null && welcome.IsPresenting && navigation.CurrentScreen == AppScreen.Dashboard,
                 "Entering a new week starts the welcome before opening education.");
             welcome.Skip();
-            Require(navigation.CurrentScreen == AppScreen.Home && bottomNav.gameObject.activeSelf && back.gameObject.activeSelf,
+            Require(navigation.CurrentScreen == AppScreen.Home && (modern ? !bottomNav.gameObject.activeSelf && !back.gameObject.activeSelf : bottomNav.gameObject.activeSelf && back.gameObject.activeSelf),
                 "Dashboard education route enables the existing five tabs.");
             back.onClick.Invoke();
             Require(navigation.CurrentScreen == AppScreen.Dashboard, "Education returns to Dashboard.");
@@ -90,6 +91,7 @@ namespace JourneyHome.Editor
                 "Opening the game with an unchanged saved week does not replay the video.");
             Require(navigation.CurrentScreen == AppScreen.Journey && !bottomNav.gameObject.activeSelf,
                 "Dashboard game route hides the education tabs.");
+            journey.GetComponent<JourneyWorkspace>()?.Show(2);
             Require(journey.CurrentWorld == 0 && session.Progress.Stars == 0, "Traveler starts at Welcome Harbor.");
             journey.SelectWorld(5);
             Require(journey.CurrentWorld == 0, "Locked worlds cannot be selected.");
@@ -180,8 +182,11 @@ namespace JourneyHome.Editor
                             screen + " text fits: " + text.name + " at " + size);
                     }
                     foreach (Transform child in scroll.content)
+                    {
+                        if (!child.gameObject.activeSelf) continue;
                         Require(((RectTransform)child).rect.width <= scroll.viewport.rect.width + 1,
                             "Content fits the viewport: " + child.name);
+                    }
                 }
             }
         }
