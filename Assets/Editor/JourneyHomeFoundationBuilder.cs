@@ -19,12 +19,11 @@ namespace JourneyHome.Editor
     {
         public const string ScenePath = "Assets/Scenes/JourneyHome.unity";
         private const string CardPath = "Assets/Prefabs/UI/InfoCard.prefab";
-        private const string ButtonPath = "Assets/Prefabs/UI/ActionButton.prefab";
+        internal const string ButtonPath = "Assets/Prefabs/UI/ActionButton.prefab";
         private const string NavPath = "Assets/Prefabs/UI/NavigationButton.prefab";
         private const string StageButtonPath = "Assets/Prefabs/UI/DevelopmentStageButton.prefab";
-        private static readonly Color Ink = new Color(0.18f, 0.29f, 0.27f);
-        private static readonly Color Paper = new Color(0.97f, 0.97f, 0.94f);
-        private static readonly Color Sage = new Color(0.79f, 0.88f, 0.84f);
+        private static readonly Color Paper = ForestTheme.Background;
+        private static readonly Color Sage = ForestTheme.Button;
         private static TMP_FontAsset font;
         private static Sprite rounded;
 
@@ -123,6 +122,7 @@ namespace JourneyHome.Editor
                     button = button, label = button.GetComponentInChildren<TMP_Text>() };
             }
             root.AddComponent<AppNavigation>().Configure(bindings, learnMore);
+            JourneyDashboardBuilder.Populate(root.GetComponent<AppNavigation>(), home, stages);
             new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToPortrait = true;
@@ -169,6 +169,13 @@ namespace JourneyHome.Editor
             return false;
         }
 
+        internal static bool PrepareDashboardResources(Action continuation)
+        {
+            if (!ImportTextResources(continuation)) return false;
+            rounded = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/RoundedPanel.png");
+            return true;
+        }
+
         private static Sprite CreateRoundedSprite()
         {
             const string path = "Assets/Art/RoundedPanel.png";
@@ -205,7 +212,7 @@ namespace JourneyHome.Editor
         private static void CreatePrefabs()
         {
             var card = Rect("Info Card", null);
-            PanelImage(card, Color.white);
+            PanelImage(card, ForestTheme.Surface);
             var layout = card.gameObject.AddComponent<VerticalLayoutGroup>();
             layout.padding = new RectOffset(20, 20, 18, 18);
             layout.spacing = 9;
@@ -228,7 +235,7 @@ namespace JourneyHome.Editor
             if (AssetDatabase.LoadAssetAtPath<GameObject>(StageButtonPath) != null) return;
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ButtonPath));
             instance.name = "Development Stage Button";
-            instance.GetComponent<Image>().color = Color.white;
+            instance.GetComponent<Image>().color = ForestTheme.Surface;
             instance.GetComponentInChildren<TMP_Text>().fontStyle = FontStyles.Normal;
             PrefabUtility.SaveAsPrefabAsset(instance, StageButtonPath);
             UnityEngine.Object.DestroyImmediate(instance);
@@ -300,7 +307,7 @@ namespace JourneyHome.Editor
             view.Configure(options, cards, home, stageLabel, status, guidance, source, panel.GetComponent<ScrollRect>());
         }
 
-        private static DevelopmentStage[] LoadDevelopmentStages()
+        internal static DevelopmentStage[] LoadDevelopmentStages()
         {
             string[] names = { "Stage23To27", "Stage28To29", "Stage30To31", "Stage32To33", "Stage34To35", "Stage36To40Plus" };
             return names.Select(name => AssetDatabase.LoadAssetAtPath<DevelopmentStage>(
@@ -317,10 +324,7 @@ namespace JourneyHome.Editor
             rect.GetComponent<LayoutElement>().minWidth = 0;
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
-            var colors = button.colors;
-            colors.highlightedColor = new Color(0.94f, 0.98f, 0.96f);
-            colors.pressedColor = new Color(0.85f, 0.91f, 0.88f);
-            button.colors = colors;
+            button.colors = ForestTheme.ButtonColors;
             var label = Text("Label", rect, name, fontSize, FontStyles.Bold);
             label.alignment = TextAlignmentOptions.Center;
             if (path == NavPath)
@@ -337,7 +341,7 @@ namespace JourneyHome.Editor
             UnityEngine.Object.DestroyImmediate(rect.gameObject);
         }
 
-        private static RectTransform ScrollScreen(string name, Transform parent, out GameObject panel)
+        internal static RectTransform ScrollScreen(string name, Transform parent, out GameObject panel)
         {
             var screen = Rect(name, parent);
             Stretch(screen);
@@ -367,7 +371,7 @@ namespace JourneyHome.Editor
             return content;
         }
 
-        private static InfoCardView Card(Transform parent, string heading, string body)
+        internal static InfoCardView Card(Transform parent, string heading, string body)
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CardPath), parent);
             var view = instance.GetComponent<InfoCardView>();
@@ -375,7 +379,7 @@ namespace JourneyHome.Editor
             return view;
         }
 
-        private static Button ButtonInstance(string path, Transform parent, string label)
+        internal static Button ButtonInstance(string path, Transform parent, string label)
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(path), parent);
             instance.name = label;
@@ -383,21 +387,21 @@ namespace JourneyHome.Editor
             return instance.GetComponent<Button>();
         }
 
-        private static RectTransform Rect(string name, Transform parent)
+        internal static RectTransform Rect(string name, Transform parent)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
             if (parent != null) rect.SetParent(parent, false);
             return rect;
         }
 
-        private static void Stretch(RectTransform rect)
+        internal static void Stretch(RectTransform rect)
         {
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
             rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
-        private static void Size(RectTransform rect, float height)
+        internal static void Size(RectTransform rect, float height)
         {
             var element = rect.gameObject.AddComponent<LayoutElement>();
             element.minHeight = element.preferredHeight = height;
@@ -412,7 +416,7 @@ namespace JourneyHome.Editor
             return image;
         }
 
-        private static TMP_Text Text(string name, Transform parent, string value, float size, FontStyles style = FontStyles.Normal)
+        internal static TMP_Text Text(string name, Transform parent, string value, float size, FontStyles style = FontStyles.Normal)
         {
             var rect = Rect(name, parent);
             var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
@@ -420,7 +424,7 @@ namespace JourneyHome.Editor
             text.text = value;
             text.fontSize = size;
             text.fontStyle = style;
-            text.color = Ink;
+            text.color = ForestTheme.TextColor(name);
             text.raycastTarget = false;
             text.textWrappingMode = TextWrappingModes.Normal;
             return text;

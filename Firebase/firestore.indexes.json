@@ -1,0 +1,7 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "nicuContent", "fieldPath": "body", "indexes": [] },
+    { "collectionGroup": "nicuContent", "fieldPath": "sourceNote", "indexes": [] }
+  ]
+}

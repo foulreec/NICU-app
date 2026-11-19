@@ -33,8 +33,6 @@ namespace JourneyHome.UI
         [SerializeField] private TMP_Text careTeamGuidance;
         [SerializeField] private TMP_Text sourceNote;
         [SerializeField] private ScrollRect scrollRect;
-        [SerializeField] private Color selectedColor = new Color(0.79f, 0.88f, 0.84f);
-        [SerializeField] private Color idleColor = Color.white;
 
         public DevelopmentStage SelectedStage { get; private set; }
 
@@ -100,7 +98,7 @@ namespace JourneyHome.UI
                 bool selected = option.stage == SelectedStage;
                 option.label.text = option.stage.DisplayName;
                 option.label.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
-                ((Image)option.button.targetGraphic).color = selected ? selectedColor : idleColor;
+                ((Image)option.button.targetGraphic).color = selected ? ForestTheme.Selected : ForestTheme.Surface;
             }
             foreach (var binding in sensoryCards)
             {
@@ -116,6 +114,12 @@ namespace JourneyHome.UI
             LayoutRebuilder.ForceRebuildLayoutImmediate(scrollRect.content);
             scrollRect.StopMovement();
             scrollRect.verticalNormalizedPosition = 1;
+        }
+
+        public void SelectStageAsset(DevelopmentStage stage)
+        {
+            int index = Array.FindIndex(stageOptions, option => option.stage == stage);
+            if (index >= 0) SelectStage(index);
         }
 
         public static string CategoryTitle(SensoryCategory category)

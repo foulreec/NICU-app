@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function caregiver(babyId) {
+      return signedIn() && request.auth.uid in
+        get(/databases/$(database)/documents/babies/$(babyId)).data.caregiverIds;
+    }
+    function validProfile(data) {
+      return data.keys().hasAll(['nickname', 'developmentalWeek', 'ownerId', 'caregiverIds']) &&
+        data.keys().hasOnly(['nickname', 'developmentalWeek', 'ownerId', 'caregiverIds']) &&
+        data.nickname is string && data.nickname.size() > 0 && data.nickname.size() <= 40 &&
+        data.nickname.matches('.*[^ ].*') &&
+        data.developmentalWeek is int &&
+        (data.developmentalWeek == 0 || (data.developmentalWeek >= 23 && data.developmentalWeek <= 52)) &&
+        data.ownerId is string && data.caregiverIds is list &&
+        data.caregiverIds.size() > 0 && data.caregiverIds.size() <= 10 && data.ownerId in data.caregiverIds;
+    }
+    function validUpdate(data) {
+      return data.keys().hasAll(['track', 'state', 'effectiveAt', 'recordedAt', 'recordedBy', 'source']) &&
+        data.keys().hasOnly(['track', 'state', 'effectiveAt', 'recordedAt', 'recordedBy', 'source']) &&
+        ((data.track == 'breathing' && data.state in
+          ['unknown', 'ventilator', 'cpap', 'high_flow', 'low_flow', 'room_air', 'other']) ||
+         (data.track == 'feeding' && data.state in
+          ['unknown', 'iv_nutrition', 'tube', 'tube_and_oral', 'oral', 'other'])) &&
+        data.source == 'parent_reported' && data.recordedBy == request.auth.uid &&
+        data.effectiveAt is timestamp && data.effectiveAt <= request.time + duration.value(5, 'm') &&
+        data.recordedAt == request.time;
+    }
+    match /babies/{babyId} {
+      allow get, list: if signedIn() && request.auth.uid in resource.data.caregiverIds;
+      allow create: if signedIn() && babyId.matches('[a-zA-Z0-9_-]{1,128}') &&
+        validProfile(request.resource.data) && request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.caregiverIds == [request.auth.uid];
+      // Membership is managed through a trusted admin workflow, never by a parent client.
+      allow update: if caregiver(babyId) && validProfile(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname', 'developmentalWeek']);
+      allow delete: if false;
+      match /progress/{updateId} {
+        allow read: if caregiver(babyId);
+        allow create: if caregiver(babyId) && updateId.matches('[a-zA-Z0-9_-]{1,128}') && validUpdate(request.resource.data);
+        // Corrections append a new observation, retaining the original history.
+        allow update, delete: if false;
+      }
+    }
+    match /nicuContent/{contentId} {
+      allow read: if resource.data.published == true;
+      // Publishing uses the Admin SDK in a trusted environment after clinical review.
+      allow write: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

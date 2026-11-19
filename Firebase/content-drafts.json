@@ -1,0 +1,127 @@
+[
+  {
+    "id": "breathing-questions",
+    "title": "Understanding breathing support",
+    "body": "Ask your baby's nurse: What breathing support is my baby receiving today? What does it help with? Who should I ask about changes?",
+    "sourceNote": "Draft conversation prompt; requires NICU team review before publication.",
+    "minimumWeeks": 0,
+    "maximumWeeks": 0,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "feeding-questions",
+    "title": "Understanding today's feeding plan",
+    "body": "Ask your baby's nurse or feeding specialist: How is my baby receiving nutrition today? What can I learn about the current plan?",
+    "sourceNote": "Draft conversation prompt; requires NICU team review before publication.",
+    "minimumWeeks": 0,
+    "maximumWeeks": 0,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "cpap-questions",
+    "title": "Questions about CPAP",
+    "body": "Ask the care team what CPAP is doing for your baby and how you can be involved in care today.",
+    "sourceNote": "Draft conversation prompt; requires NICU team review before publication.",
+    "minimumWeeks": 0,
+    "maximumWeeks": 0,
+    "breathingStates": [
+      "cpap"
+    ],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "tube-feeding-questions",
+    "title": "Questions about tube feeding",
+    "body": "Ask the care team to explain your baby's feeding tube and which ways of participating in care suit your baby today.",
+    "sourceNote": "Draft conversation prompt; requires NICU team review before publication.",
+    "minimumWeeks": 0,
+    "maximumWeeks": 0,
+    "breathingStates": [],
+    "feedingStates": [
+      "tube",
+      "tube_and_oral"
+    ],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "development-23",
+    "title": "23–27 weeks: sensory learning",
+    "body": "Touch: Ask your nurse whether skin-to-skin (kangaroo care) or a hand hug is right for your baby today. Have the nurse show you a gentle, steady touch that provides containment.\n\nHearing: Keep conversations near the bedside and during care quiet, almost a whisper. Follow your nurse's guidance about how much sound your baby can tolerate.\n\nSmell: Ask your nurse how to use a scent cloth to offer your familiar scent.\n\nSeeing: Protect your baby from direct or bright light. Ask your nurse how the isolette cover should be used; let the care team arrange any eye protection.\n\nMovementAndBodyAwareness: Ask your nurse about brief stretching and free movement during care. Your nurse can help your baby experience different supported positions.",
+    "sourceNote": "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 23–27 weeks, DOC NI00083 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby.",
+    "minimumWeeks": 23,
+    "maximumWeeks": 27,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "development-28",
+    "title": "28–29 weeks: sensory learning",
+    "body": "Touch: With your nurse's approval, offer a hand hug or skin-to-skin care. Ask whether holding in a blanket is appropriate and have the nurse guide you.\n\nHearing: Softly read, sing, or speak to your baby, at the level of a whisper or quiet conversation. Ask the care team about timing and stop if your baby needs a pause.\n\nSmell: Ask your nurse how to use a scent cloth to provide your familiar scent.\n\nSeeing: Protect your baby's eyes from direct or bright light. Ask your nurse about keeping the isolette covered.\n\nMovementAndBodyAwareness: Your nurse can guide brief stretching and free movement before a diaper change, and help your baby experience different supported positions.",
+    "sourceNote": "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 28–29 weeks, DOC NI00084 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby.",
+    "minimumWeeks": 28,
+    "maximumWeeks": 29,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "development-30",
+    "title": "30–31 weeks: sensory learning",
+    "body": "Touch: With your nurse's approval, offer a hand hug, skin-to-skin care, or holding in a blanket. The handout favors skin-to-skin over blanket holding at this stage; ask what is right for your baby.\n\nHearing: Softly read, sing, or speak at the level of a whisper or quiet conversation. Ask the care team how long and how often your baby is ready to listen.\n\nSmell: Ask your nurse about a scent cloth or approved skin-to-skin care to offer your familiar scent.\n\nSeeing: Protect your baby's eyes from direct or bright light. Ask your nurse about keeping the isolette covered.\n\nMovementAndBodyAwareness: Ask your nurse about brief stretching and free movement before diaper changes. Your nurse can help your baby experience different supported positions.",
+    "sourceNote": "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 30–31 weeks, DOC NI00085 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby.",
+    "minimumWeeks": 30,
+    "maximumWeeks": 31,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "development-32",
+    "title": "32–33 weeks: sensory learning",
+    "body": "Touch: With your care team's approval, offer a hand hug, skin-to-skin care, or holding in a blanket. Massage should be shown by your baby's physical or occupational therapist and used only as tolerated.\n\nHearing: Softly read, sing, or speak. Ask your care team about soft music or a recorded voice, and about the length and timing of sound your baby can tolerate.\n\nSmell: Ask your nurse about a scent cloth or approved skin-to-skin care to offer your familiar scent.\n\nSeeing: Ask your nurse how to provide daytime light and dim light or darkness at night, including how to position the isolette cover. Avoid direct or bright light in your baby's eyes.\n\nMovementAndBodyAwareness: Your nurse can guide brief stretching and free movement before care and help with different supported positions. Ask whether gentle rocking while holding is appropriate.",
+    "sourceNote": "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 32–33 weeks, DOC NI00086 (03/28/23), adapted from the SENSE program. Your care team sets the timing and duration for your baby.",
+    "minimumWeeks": 32,
+    "maximumWeeks": 33,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "development-34",
+    "title": "34–35 weeks: sensory learning",
+    "body": "Touch: With your care team's approval, offer a hand hug, skin-to-skin care, or holding in a blanket. Massage should be shown by your baby's physical or occupational therapist and used only as tolerated.\n\nHearing: Softly read, sing, or speak. Ask your care team about soft music or a recorded voice and how to spread listening opportunities through the day.\n\nSmell: Ask your nurse about a scent cloth or approved skin-to-skin care to offer your familiar scent.\n\nSeeing: Ask your nurse about daytime light and dim light or darkness at night. Avoid direct or bright light in your baby's eyes. If your care team agrees, offer your face for your baby to look at or follow.\n\nMovementAndBodyAwareness: Ask your nurse about brief stretching and free movement during care, tummy time before feeds, different supported positions, and gentle rocking while holding. Let the care team guide these activities.",
+    "sourceNote": "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 34–35 weeks, DOC NI00087 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby.",
+    "minimumWeeks": 34,
+    "maximumWeeks": 35,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  },
+  {
+    "id": "development-36",
+    "title": "36–40+ weeks: sensory learning",
+    "body": "Touch: With your care team's approval, offer a hand hug, skin-to-skin care, or holding in a blanket. Massage should be shown by your baby's physical or occupational therapist and used only as tolerated.\n\nHearing: Softly read, sing, or speak. Ask your care team about soft music or a recorded voice and the listening opportunities that suit your baby throughout the day.\n\nSmell: Ask your nurse about a scent cloth or approved skin-to-skin care to offer your familiar scent.\n\nSeeing: Ask your nurse about daytime light and dim light or darkness at night. Avoid direct or bright light in your baby's eyes. If your care team agrees, offer your face for your baby to look at or follow.\n\nMovementAndBodyAwareness: Ask your nurse about brief stretching and free movement during care, tummy time before feeds, different supported positions, and gentle rocking while holding. Let the care team guide these activities.",
+    "sourceNote": "Draft summary of the supplied Portneuf Medical Center Sensory Support handout, 36–40+ weeks, DOC NI00088 (09/19/22), adapted from the SENSE program. Your care team sets the timing and duration for your baby.",
+    "minimumWeeks": 36,
+    "maximumWeeks": 52,
+    "breathingStates": [],
+    "feedingStates": [],
+    "version": 1,
+    "published": false
+  }
+]

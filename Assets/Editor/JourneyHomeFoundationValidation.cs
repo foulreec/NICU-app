@@ -55,6 +55,7 @@ namespace JourneyHome.Editor
         {
             // Reopen from disk to verify serialization, not only the builder's live objects.
             EditorSceneManager.OpenScene(JourneyHomeFoundationBuilder.ScenePath);
+            JourneyDashboardValidation.PrepareIsolatedSave();
             SessionState.SetBool(ValidationKey, true);
             EditorApplication.EnterPlaymode();
         }
@@ -73,8 +74,11 @@ namespace JourneyHome.Editor
             try
             {
                 var navigation = UnityEngine.Object.FindAnyObjectByType<AppNavigation>();
-                var home = UnityEngine.Object.FindAnyObjectByType<HomeScreenView>();
+                var home = UnityEngine.Object.FindAnyObjectByType<HomeScreenView>(FindObjectsInactive.Include);
                 Require(navigation != null && home != null, "Home and navigation components exist.");
+                JourneyDashboardValidation.ValidateFlow(navigation);
+                navigation.GetComponent<JourneySession>().SetWeek(23);
+                navigation.Show(AppScreen.Home);
                 Require(home.Stage != null && home.Stage.IsPlaceholder, "Example stage is bound and marked as placeholder.");
                 Require(home.Stage.MinimumWeeks == 23 && home.Stage.MaximumWeeks == 27, "Example stage age range.");
                 Require(home.Stage.Senses.Count == 5 && home.Stage.Senses.Select(s => s.Category).Distinct().Count() == 5,
@@ -86,12 +90,12 @@ namespace JourneyHome.Editor
                     "Portrait Canvas scaling is configured.");
                 var panels = navigation.transform.Find("Safe Area/Screens");
                 var nav = navigation.transform.Find("Safe Area/Bottom Navigation");
-                Require(panels.childCount == 5 && nav.childCount == 5, "Five panels and navigation buttons.");
+                Require(panels.childCount == 7 && nav.childCount == 5, "Five educational panels plus Dashboard and Journey, with five educational tabs.");
                 for (int i = 0; i < 5; i++)
                 {
                     nav.GetChild(i).GetComponent<Button>().onClick.Invoke();
                     Require(navigation.CurrentScreen == (AppScreen)i, "Tab click selects its screen.");
-                    for (int j = 0; j < 5; j++)
+                    for (int j = 0; j < panels.childCount; j++)
                         Require(panels.GetChild(j).gameObject.activeSelf == (i == j), "Only the selected panel is active.");
                 }
                 navigation.Show(AppScreen.Home);
@@ -181,12 +185,14 @@ namespace JourneyHome.Editor
                     }
                 }
                 Debug.Log("JOURNEY_HOME_VALIDATION_PASSED: serialized scene, six stage selections, five data-bound sensory cards per stage, Home synchronization, tab persistence, and portrait layouts at 320/390/430 widths.");
+                JourneyDashboardValidation.CleanIsolatedSave();
                 SessionState.SetBool(ValidationKey, false);
                 EditorApplication.Exit(0);
             }
             catch (Exception exception)
             {
                 Debug.LogException(exception);
+                JourneyDashboardValidation.CleanIsolatedSave();
                 SessionState.SetBool(ValidationKey, false);
                 EditorApplication.Exit(1);
             }

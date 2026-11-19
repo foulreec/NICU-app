@@ -14,6 +14,9 @@
 # See: https://github.com/github/gitignore/tree/main/Global
 #
 .utmp/
+Firebase/node_modules/
+Firebase/.firebase/
+Firebase/*-debug.log
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
